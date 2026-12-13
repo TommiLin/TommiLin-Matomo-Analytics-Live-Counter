@@ -15,7 +15,7 @@
                 https://github.com/TommiLin/TommiLin-Matomo-Analytics-Live-Counter/releases/download/v1.3.1/Matomo-Analytics-Live-Counter-1.3.1.zip
             </downloadurl>
         </downloads>
-        <targetplatform name="joomla" version="(4|5|6)\\.[0-9].*" regexp="1"/>
+        <targetplatform name="joomla" version="(4|5|6)\.[0-9].*" regexp="1"/>
         <maintainer>TommiLin</maintainer>
         <sha256>6c84644ab9888a32149a4f5a0a5d83433b7835f621eff4ae65d84fec86359b82</sha256>
     </update>
