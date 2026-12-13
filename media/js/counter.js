@@ -123,15 +123,48 @@
 
         wrap.mmcBusy = true;
 
-        fetch(url + '&force=1', {credentials: 'same-origin', headers: {'Accept': 'application/json'}})
+        var separator = url.indexOf('?') === -1 ? '?' : '&';
+        fetch(url + separator + 'force=1&_=' + Date.now(), {
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: {
+                'Accept': 'application/json',
+                'Cache-Control': 'no-cache',
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
             .then(function (response) {
-                return response.ok ? response.json() : Promise.reject(new Error('HTTP ' + response.status));
-            })
-            .then(function (json) {
-                var data = json && json.success ? json.data : null;
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
 
-                if (!data || typeof data.html !== 'string' || data.html === '') {
-                    return;
+                return response.text();
+            })
+            .then(function (body) {
+                var html = '';
+
+                var json = parseJsonLoose(body);
+
+                if (json) {
+                    var data = json && json.success ? json.data : json;
+                    html = data && typeof data.html === 'string' ? data.html : '';
+                }
+
+                if (!html) {
+                    var start = body.indexOf('<!--mmc-start-->');
+                    var end = body.indexOf('<!--mmc-end-->');
+
+                    if (start !== -1 && end > start) {
+                        html = body.slice(start + '<!--mmc-start-->'.length, end);
+                    } else {
+                        html = body.trim().replace(/\s*\d{10,13}\s*$/, '');
+                    }
+                }
+
+                html = html.replace('<!--mmc-start-->', '').replace('<!--mmc-end-->', '');
+
+                if (!html || !html.match(/class=["'][^"']*matomo-card-footer/)) {
+                    throw new Error('Unexpected refresh response');
                 }
 
                 // Keep the periods the visitor selected
@@ -140,7 +173,7 @@
                     chosen[s.id] = s.value;
                 });
 
-                wrap.innerHTML = data.html;
+                wrap.innerHTML = html;
 
                 wrap.querySelectorAll('select[data-mmc-switch]').forEach(function (s) {
                     if (chosen[s.id] !== undefined) {
@@ -151,11 +184,56 @@
 
                 applyStoredStyle(wrap);
             })
-            .catch(function () { /* keep the current numbers */ })
+            .catch(function (error) {
+                // A failed request must be visible; otherwise the old debug values look refreshed.
+                showRefreshError(wrap, error);
+            })
             .then(function () {
                 wrap.mmcBusy = false;
                 resetRefreshButton(wrap);
             });
+    }
+
+    function parseJsonLoose(body) {
+        var text = String(body || '').trim();
+
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            var first = text.indexOf('{');
+            var last = text.lastIndexOf('}');
+
+            if (first !== -1 && last > first) {
+                try {
+                    return JSON.parse(text.slice(first, last + 1));
+                } catch (ignored) { /* not a JSON response */ }
+            }
+        }
+
+        return null;
+    }
+
+    function showRefreshError(wrap, error) {
+        if (window.console && typeof window.console.error === 'function') {
+            window.console.error('Matomo counter refresh failed', error);
+        }
+
+        var status = wrap.querySelector('.matomo-status');
+
+        if (!status) {
+            return;
+        }
+
+        var message = wrap.querySelector('[data-mmc-refresh-error]');
+
+        if (!message) {
+            message = document.createElement('span');
+            message.setAttribute('data-mmc-refresh-error', '');
+            message.className = 'matomo-status-text matomo-status-error-text';
+            status.insertBefore(message, status.querySelector('[data-mmc-refresh]'));
+        }
+
+        message.textContent = 'Refresh failed: ' + (error && error.message ? error.message : 'request error');
     }
 
     function resetRefreshButton(wrap) {
