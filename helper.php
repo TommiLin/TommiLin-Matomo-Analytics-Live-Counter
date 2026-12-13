@@ -43,6 +43,7 @@ class ModMatomoCounterHelper
         }
 
         $html = ModuleRenderer::render($module, new Registry($module->params), true, $input->getCmd('ml', ''), $input->getInt('force', 0) === 1);
+        $html = '<!--mmc-start-->' . $html . '<!--mmc-end-->';
 
         return ['html' => $html, 'generated' => time()];
     }
