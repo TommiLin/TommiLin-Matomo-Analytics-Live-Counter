@@ -1,19 +1,21 @@
 {
     "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
     "name": "mod_matomo_counter",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "description": "Matomo Analytics Live Counter assets",
     "license": "GPL-2.0-or-later",
     "assets": [
         {
             "name": "mod_matomo_counter.counter",
             "type": "style",
-            "uri": "mod_matomo_counter/counter.css"
+            "uri": "mod_matomo_counter/counter.css",
+            "version": "1.3.1"
         },
         {
             "name": "mod_matomo_counter.counter",
             "type": "script",
             "uri": "mod_matomo_counter/counter.js",
+            "version": "1.3.1",
             "attributes": {
                 "defer": true
             }
