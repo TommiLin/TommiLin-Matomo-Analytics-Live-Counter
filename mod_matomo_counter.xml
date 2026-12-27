@@ -49,6 +49,7 @@
                     <option value="uk-UA">Ukrainian (uk-UA)</option>
                     <option value="ru-RU">Russian (ru-RU)</option>
                     <option value="en-GB">English (en-GB)</option>
+                    <option value="fr-FR">French (fr-FR)</option>
                 </field>
                 <field 
                     name="debug_mode" 

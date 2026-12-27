@@ -58,7 +58,7 @@ All data is requested from Matomo in **one bulk API call** and cached with the J
 
 * **Per-block visibility:** every block can be shown, hidden or shown to administrators only.
 * **Robust:** if Matomo is down, the last cached data is shown; one request to Matomo at a time; short timeout.
-* **Multilingual:** English, Russian, Ukrainian; the language can be forced.
+* **Multilingual:** English, French, Russian, Ukrainian; the language can be forced.
 * **Safe frontend:** no inline styles or scripts (works with a strict Content-Security-Policy); several module instances on one page are supported.
 
 ---
@@ -99,7 +99,7 @@ Updates are delivered through the Joomla update server defined in the manifest.
 | Cache Time (in seconds) | 300 | How long the data is considered fresh (min. 10) |
 | Verify SSL certificate | Yes | Turn off only for a self-signed certificate |
 | Request timeout (seconds) | 4 | How long the site waits for Matomo (1–15) |
-| Force Language | Page Language | Follow the page language or force uk-UA / ru-RU / en-GB |
+| Force Language | Page Language | Follow the page language or force uk-UA / ru-RU / en-GB / fr-FR |
 | Show status (Debug) | Administrators Only | Who sees the debug block |
 
 ### Metrics Display
@@ -187,7 +187,7 @@ src/Helper/                 MatomoCounterHelper (API, cache, lock),
                             ModuleRenderer, Translator
 tmpl/default.php            layout (Joomla template overrides supported)
 media/                      css, js, joomla.asset.json
-language/                   en-GB, ru-RU, uk-UA
+language/                   en-GB, fr-FR, ru-RU, uk-UA
 ```
 
 ---
@@ -217,7 +217,7 @@ Switch **Show status (Debug)** on to see cache status, API weights per method, d
 
 ## Languages
 
-English (en-GB), Russian (ru-RU), Ukrainian (uk-UA). The module reads its own `language/<tag>/mod_matomo_counter.ini` files, so a forced language works regardless of the page language. To add a language, add a folder with a translated `.ini` file; missing keys fall back to English.
+English (en-GB), French (fr-FR), Russian (ru-RU), Ukrainian (uk-UA). The module reads its own `language/<tag>/mod_matomo_counter.ini` files, so a forced language works regardless of the page language. To add a language, add a folder with a translated `.ini` file; missing keys fall back to English.
 
 ---
 
